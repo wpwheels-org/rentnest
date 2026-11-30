@@ -1,0 +1,49 @@
+<?php
+/**
+ * Title: Header
+ * Slug: rentnest/header
+ * Categories: header
+ * Block Types: core/template-part/header
+ * Inserter: no
+ *
+ * @package RentNest
+ */
+
+$rentnest_home    = home_url( '/' );
+$rentnest_archive = get_post_type_archive_link( 'flat' );
+$rentnest_archive = $rentnest_archive ? $rentnest_archive : home_url( '/flats/' );
+$rentnest_links   = [
+	[ __( 'The house', 'rentnest' ), $rentnest_home . '#home' ],
+	[ __( 'First floor', 'rentnest' ), $rentnest_home . '#floor-1' ],
+	[ __( 'Second floor', 'rentnest' ), $rentnest_home . '#floor-2' ],
+	[ __( 'Third floor', 'rentnest' ), $rentnest_home . '#floor-3' ],
+	[ __( 'All flats', 'rentnest' ), $rentnest_archive ],
+	[ __( 'Contact', 'rentnest' ), $rentnest_home . '#contact' ],
+];
+?>
+<!-- wp:group {"className":"fr-header","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group fr-header"><!-- wp:site-title {"level":0,"className":"fr-logo"} /-->
+
+<!-- wp:group {"className":"fr-header__actions","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group fr-header__actions"><!-- wp:buttons {"className":"fr-header__cta"} -->
+<div class="wp-block-buttons fr-header__cta"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $rentnest_home . '#contact' ); ?>"><?php esc_html_e( 'Inquire', 'rentnest' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:navigation {"overlayMenu":"always","className":"fr-menu","layout":{"type":"flex","orientation":"vertical"}} -->
+<?php
+foreach ( $rentnest_links as $rentnest_link ) {
+	echo '<!-- wp:navigation-link ' . wp_json_encode(
+		[
+			'label'          => $rentnest_link[0],
+			'url'            => $rentnest_link[1],
+			'kind'           => 'custom',
+			'isTopLevelLink' => true,
+		]
+	) . " /-->\n";
+}
+?>
+<!-- /wp:navigation --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

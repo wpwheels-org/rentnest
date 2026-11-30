@@ -1,0 +1,119 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "ink", "name": "Ink", "color": "#1B2421" },
+				{ "slug": "night", "name": "Night", "color": "#141A18" },
+				{ "slug": "pine", "name": "Pine", "color": "#1F5E4A" },
+				{ "slug": "mint", "name": "Mint", "color": "#9FD3BC" },
+				{ "slug": "amber", "name": "Amber", "color": "#C26A0A" },
+				{ "slug": "ground", "name": "Ground", "color": "#F4F3EF" },
+				{ "slug": "surface", "name": "Surface", "color": "#FFFFFF" },
+				{ "slug": "muted", "name": "Muted text", "color": "#5B6560" },
+				{ "slug": "line", "name": "Line", "color": "#DCDCD5" }
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Plus Jakarta Sans",
+					"fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+				},
+				{
+					"slug": "mono",
+					"name": "Monospace",
+					"fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.875rem", "fluid": false },
+				{ "slug": "medium", "name": "Medium", "size": "1.0625rem", "fluid": false },
+				{ "slug": "large", "name": "Large", "size": "1.375rem", "fluid": { "min": "1.25rem", "max": "1.5rem" } },
+				{ "slug": "x-large", "name": "Extra large", "size": "2.5rem", "fluid": { "min": "1.875rem", "max": "3.25rem" } },
+				{ "slug": "xx-large", "name": "Display", "size": "5.5rem", "fluid": { "min": "3rem", "max": "7.5rem" } }
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vh", "vw", "svh" ],
+			"spacingSizes": [
+				{ "slug": "20", "name": "XS", "size": "0.5rem" },
+				{ "slug": "30", "name": "S", "size": "1rem" },
+				{ "slug": "40", "name": "M", "size": "1.5rem" },
+				{ "slug": "50", "name": "L", "size": "clamp(1.5rem, 4vw, 3rem)" },
+				{ "slug": "60", "name": "XL", "size": "clamp(2.5rem, 7vw, 6rem)" }
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1320px"
+		},
+		"custom": {
+			"radius": { "pill": "999px", "card": "18px" },
+			"header-height": "96px"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--ground)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": {
+				"left": "var(--wp--preset--spacing--50)",
+				"right": "var(--wp--preset--spacing--50)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var(--wp--preset--color--pine)" },
+				":hover": { "color": { "text": "var(--wp--preset--color--ink)" } }
+			},
+			"heading": {
+				"typography": { "fontWeight": "800", "lineHeight": "1.02", "letterSpacing": "-0.035em" }
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--xx-large)" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--large)" } },
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--pine)",
+					"text": "var(--wp--preset--color--surface)"
+				},
+				"border": { "radius": "999px" },
+				"spacing": { "padding": { "top": "0.9rem", "bottom": "0.9rem", "left": "1.6rem", "right": "1.6rem" } },
+				"typography": { "fontWeight": "700", "fontSize": "0.9375rem" },
+				":hover": { "color": { "background": "var(--wp--preset--color--ink)" } }
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": { "fontWeight": "800", "fontSize": "1.1875rem", "letterSpacing": "-0.01em" },
+				"elements": { "link": { "color": { "text": "currentColor" } } }
+			},
+			"core/navigation": {
+				"typography": { "fontWeight": "700" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	],
+	"customTemplates": []
+}
