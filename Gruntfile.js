@@ -20,8 +20,6 @@ module.exports = function( grunt ) {
 		'!Gruntfile.js', // exclude this build file
 		'!webpack.config.js',
 		'!babel.config.js',
-		'!postcss.config.js',
-		'!tailwind.config.js',
 		'!cypress.config.js',
 		'!phpcs.xml.dist', // exclude linting configs
 		'!phpstan.neon.dist',

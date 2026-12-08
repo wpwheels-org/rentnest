@@ -21,6 +21,8 @@
 		play: 'Play auto-slide', auto: 'Auto', paused: 'Paused', home: 'Home', contact: 'Contact', position: 'Slide %1$s of %2$s',
 	}, cfg.i18n );
 	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+	// Phones: slides scroll normally and the controls are hidden (theme.css), so auto-slide stays off there.
+	const small = window.matchMedia( '(max-width: 781px), (max-height: 600px)' );
 	const pad = ( n ) => ( n < 10 ? '0' : '' ) + n;
 
 	document.documentElement.classList.add( 'fr-snap' );
@@ -92,10 +94,12 @@
 
 	/* ---------- State ---------- */
 	let active = 0;
-	let playing = cfg.autoplay > 0 && ! reduceMotion.matches;
+	let playing = cfg.autoplay > 0 && ! reduceMotion.matches && ! small.matches;
 	let progress = 0;
 	let hoverPause = false;
-	let last = performance.now();
+	let focusPause = false;
+	let last = 0;
+	let frame = 0;
 
 	function render() {
 		nowEl.textContent = pad( active + 1 );
@@ -106,6 +110,7 @@
 		playBtn.setAttribute( 'aria-label', playing ? t.pause : t.play );
 		stateEl.textContent = playing ? t.auto : t.paused;
 		document.body.classList.toggle( 'fr-on-light', slides[ active ].classList.contains( 'fr-slide--light' ) );
+		loop();
 	}
 
 	function goTo( i, user ) {
@@ -122,6 +127,11 @@
 	playBtn.addEventListener( 'click', () => {
 		playing = ! playing;
 		progress = 0;
+		// Playing again from the last slide starts the walk from the top.
+		if ( playing && active === slides.length - 1 ) {
+			goTo( 0, true );
+			active = 0;
+		}
 		render();
 	} );
 
@@ -169,32 +179,53 @@
 	function menuOpen() {
 		return !! document.querySelector( '.wp-block-navigation__responsive-container.is-menu-open' );
 	}
-	function interacting() {
-		const el = slider.ownerDocument.activeElement;
-		return !! ( el && el.closest && el.closest( '.fr-slide form, .fr-slide input, .fr-slide textarea' ) );
+	// The animation frame loop only runs while auto-slide is on; render() starts it.
+	function loop() {
+		if ( ! frame && playing && cfg.autoplay > 0 ) {
+			last = performance.now();
+			frame = window.requestAnimationFrame( tick );
+		}
 	}
 	function tick( now ) {
-		const dt = now - last;
+		frame = 0;
+		const prev = last;
 		last = now;
-		const paused = ! playing || hoverPause || document.hidden || menuOpen() || interacting();
-		if ( ! paused ) {
-			progress += dt / ( cfg.autoplay * 1000 );
+		if ( ! playing ) {
+			barEl.style.width = '0%';
+			return;
+		}
+		// Auto-slide walks up the house once and stops on the last slide instead of jumping back to the top.
+		if ( active === slides.length - 1 ) {
+			playing = false;
+			progress = 0;
+			barEl.style.width = '0%';
+			render();
+			return;
+		}
+		if ( ! ( hoverPause || focusPause || document.hidden || menuOpen() ) ) {
+			progress += Math.min( now - prev, 100 ) / ( cfg.autoplay * 1000 );
 			if ( progress >= 1 ) {
 				progress = 0;
-				goTo( ( active + 1 ) % slides.length, false );
+				goTo( active + 1, false );
 			}
 		}
-		barEl.style.width = ( playing ? progress * 100 : 0 ).toFixed( 1 ) + '%';
-		window.requestAnimationFrame( tick );
+		barEl.style.width = ( progress * 100 ).toFixed( 1 ) + '%';
+		frame = window.requestAnimationFrame( tick );
 	}
-	if ( cfg.autoplay > 0 ) {
-		window.requestAnimationFrame( tick );
-	} else {
+	if ( cfg.autoplay <= 0 ) {
 		playBtn.hidden = true;
 		counter.querySelector( '.fr-progress' ).hidden = true;
 	}
 
-	// Hovering or focusing the slide's text and buttons pauses the timer; the controls never do.
+	// Keyboard focus anywhere inside a slide (links, buttons, form fields) pauses the timer.
+	slider.addEventListener( 'focusin', () => {
+		focusPause = true;
+	} );
+	slider.addEventListener( 'focusout', ( e ) => {
+		focusPause = !! ( e.relatedTarget && slider.contains( e.relatedTarget ) );
+	} );
+
+	// Hovering the slide's text and buttons pauses the timer; the controls never do.
 	slider.addEventListener( 'pointerover', ( e ) => {
 		hoverPause = !! e.target.closest( '.fr-slide__main, .fr-slide__aside, .fr-house__text, .fr-stack' );
 	} );
@@ -204,6 +235,13 @@
 	// Any booking click stops auto-slide so it never moves the page away mid-action.
 	slider.addEventListener( 'click', ( e ) => {
 		if ( e.target.closest( '.fr-btn, .fr-stack__floor' ) ) {
+			playing = false;
+			render();
+		}
+	} );
+
+	small.addEventListener( 'change', () => {
+		if ( small.matches ) {
 			playing = false;
 			render();
 		}

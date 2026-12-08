@@ -20,17 +20,30 @@ function rentnest_setup(): void {
 add_action( 'after_setup_theme', 'rentnest_setup' );
 
 /**
+ * Cache-busting version for a built asset: the file's modification time, so
+ * browsers fetch the new file after every build. Falls back to the theme version.
+ *
+ * @param string $path Path relative to the theme root.
+ * @return string
+ */
+function rentnest_asset_version( string $path ): string {
+	$file = get_theme_file_path( $path );
+	return file_exists( $file ) ? (string) filemtime( $file ) : RENTNEST_VERSION;
+}
+
+/**
  * Front-end assets. The slider script only loads on the front page.
  */
 function rentnest_assets(): void {
-	wp_enqueue_style( 'rentnest', get_theme_file_uri( 'assets/build/css/theme.css' ), [], RENTNEST_VERSION );
+	wp_enqueue_style( 'rentnest', get_theme_file_uri( 'assets/build/css/theme.css' ), [], rentnest_asset_version( 'assets/build/css/theme.css' ) );
+	wp_style_add_data( 'rentnest', 'rtl', 'replace' );
 
 	if ( is_front_page() ) {
 		wp_enqueue_script(
 			'rentnest-slider',
 			get_theme_file_uri( 'assets/build/js/slider.js' ),
 			[],
-			RENTNEST_VERSION,
+			rentnest_asset_version( 'assets/build/js/slider.js' ),
 			[
 				'in_footer' => true,
 				'strategy'  => 'defer',

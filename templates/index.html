@@ -1,27 +1,9 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"fr-site-header"} /-->
 
-<!-- wp:group {"tagName":"main","anchor":"main","className":"fr-page","layout":{"type":"constrained"}} -->
-<main id="main" class="wp-block-group fr-page"><!-- wp:query-title {"type":"archive","className":"fr-page__title"} /-->
+<!-- wp:group {"tagName":"main","anchor":"main","className":"fr-archive","layout":{"type":"constrained"}} -->
+<main id="main" class="wp-block-group fr-archive"><!-- wp:pattern {"slug":"rentnest/archive-head"} /-->
 
-<!-- wp:query {"queryId":30,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"layout":{"type":"default"}} -->
-<div class="wp-block-query"><!-- wp:post-template -->
-<!-- wp:post-title {"isLink":true} /-->
-
-<!-- wp:post-excerpt /-->
-<!-- /wp:post-template -->
-
-<!-- wp:query-pagination -->
-<!-- wp:query-pagination-previous /-->
-
-<!-- wp:query-pagination-next /-->
-<!-- /wp:query-pagination -->
-
-<!-- wp:query-no-results -->
-<!-- wp:paragraph -->
-<p>Nothing here yet.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:query-no-results --></div>
-<!-- /wp:query --></main>
+<!-- wp:pattern {"slug":"rentnest/post-list"} /--></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer","className":"fr-site-footer"} /-->

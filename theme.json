@@ -26,7 +26,41 @@
 				{
 					"slug": "body",
 					"name": "Plus Jakarta Sans",
-					"fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif"
+					"fontFamily": "\"Plus Jakarta Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Plus Jakarta Sans",
+							"fontStyle": "normal",
+							"fontWeight": "200 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2" ],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Plus Jakarta Sans",
+							"fontStyle": "normal",
+							"fontWeight": "200 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2" ],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						},
+						{
+							"fontFamily": "Plus Jakarta Sans",
+							"fontStyle": "italic",
+							"fontWeight": "200 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-italic-latin.woff2" ],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Plus Jakarta Sans",
+							"fontStyle": "italic",
+							"fontWeight": "200 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-italic-latin-ext.woff2" ],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
 				},
 				{
 					"slug": "mono",
@@ -57,8 +91,26 @@
 			"contentSize": "760px",
 			"wideSize": "1320px"
 		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "card", "name": "Card", "shadow": "0 12px 32px rgba(27, 36, 33, 0.06)" },
+				{ "slug": "raised", "name": "Raised", "shadow": "0 20px 48px rgba(27, 36, 33, 0.14)" }
+			]
+		},
 		"custom": {
-			"radius": { "pill": "999px", "card": "18px" },
+			"color": {
+				"border": "#E2E5E1",
+				"border-soft": "#EEF0ED",
+				"border-strong": "#838A86",
+				"border-chip": "#C9CBC3",
+				"text-soft": "#47514C",
+				"media": "#E2E3DE",
+				"on-dark": "#D6DDDA",
+				"on-dark-muted": "#C9D2CE",
+				"on-dark-line": "#3A4743"
+			},
+			"radius": { "sm": "10px", "md": "16px", "lg": "20px", "pill": "999px", "card": "18px" },
 			"header-height": "96px"
 		}
 	},
@@ -82,7 +134,8 @@
 		"elements": {
 			"link": {
 				"color": { "text": "var(--wp--preset--color--pine)" },
-				":hover": { "color": { "text": "var(--wp--preset--color--ink)" } }
+				":hover": { "color": { "text": "var(--wp--preset--color--ink)" } },
+				":focus-visible": { "outline": { "color": "var(--fr-focus, var(--wp--preset--color--pine))", "style": "solid", "width": "3px", "offset": "3px" } }
 			},
 			"heading": {
 				"typography": { "fontWeight": "800", "lineHeight": "1.02", "letterSpacing": "-0.035em" }
@@ -98,7 +151,8 @@
 				"border": { "radius": "999px" },
 				"spacing": { "padding": { "top": "0.9rem", "bottom": "0.9rem", "left": "1.6rem", "right": "1.6rem" } },
 				"typography": { "fontWeight": "700", "fontSize": "0.9375rem" },
-				":hover": { "color": { "background": "var(--wp--preset--color--ink)" } }
+				":hover": { "color": { "background": "var(--wp--preset--color--ink)" } },
+				":focus-visible": { "color": { "background": "var(--wp--preset--color--ink)" }, "outline": { "color": "var(--fr-focus, var(--wp--preset--color--pine))", "style": "solid", "width": "3px", "offset": "3px" } }
 			}
 		},
 		"blocks": {
