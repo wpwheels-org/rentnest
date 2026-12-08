@@ -134,6 +134,7 @@ const scripts = {
 	},
 	entry: {
 		slider: path.resolve( process.cwd(), 'assets', 'js', 'slider.js' ),
+		lightbox: path.resolve( process.cwd(), 'assets', 'js', 'lightbox.js' ),
 	},
 	module: {
 		rules:

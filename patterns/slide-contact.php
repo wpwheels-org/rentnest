@@ -8,7 +8,10 @@
  * @package RentNest
  */
 
+// Booking enquiries are sent to the site's admin email (RentNest Core), so the slide shows the same address.
 $rentnest_email = get_option( 'admin_email' );
+$rentnest_flats = get_post_type_archive_link( 'flat' );
+$rentnest_flats = $rentnest_flats ? $rentnest_flats : home_url( '/' );
 ?>
 <!-- wp:group {"tagName":"section","anchor":"contact","className":"fr-slide fr-slide--contact fr-slide--light","layout":{"type":"default"}} -->
 <section id="contact" class="wp-block-group fr-slide fr-slide--contact fr-slide--light"><!-- wp:group {"className":"fr-slide__inner fr-layer-fg fr-contact","layout":{"type":"default"}} -->
@@ -29,7 +32,11 @@ $rentnest_email = get_option( 'admin_email' );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fr-value"} -->
-<p class="fr-value">[Street, area, city]</p>
+<p class="fr-value"><?php esc_html_e( 'Prospect Place, Park Slope, Brooklyn, NY', 'rentnest' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fr-contact__note"} -->
+<p class="fr-contact__note"><?php esc_html_e( 'Exact address sent once your viewing is confirmed.', 'rentnest' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -39,17 +46,21 @@ $rentnest_email = get_option( 'admin_email' );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fr-value"} -->
-<p class="fr-value">[Owner phone]</p>
+<p class="fr-value"><a href="tel:+17185550142">(718) 555-0142</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fr-contact__note"} -->
+<p class="fr-contact__note"><?php esc_html_e( 'Mon–Fri, 9 am – 6 pm', 'rentnest' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"fr-label"} -->
-<p class="fr-label"><?php esc_html_e( 'Every floor has', 'rentnest' ); ?></p>
+<p class="fr-label"><?php esc_html_e( 'Every flat has', 'rentnest' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fr-value"} -->
-<p class="fr-value"><?php esc_html_e( 'Water · Own meter · Internet · Parking', 'rentnest' ); ?></p>
+<p class="fr-value"><?php esc_html_e( 'Water included · Own electricity meter · Fiber-ready internet · Street parking', 'rentnest' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -59,7 +70,11 @@ $rentnest_email = get_option( 'admin_email' );
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fr-value"} -->
-<p class="fr-value">[Days and hours]</p>
+<p class="fr-value"><?php esc_html_e( 'Saturdays 10 am – 1 pm, weekday evenings by appointment', 'rentnest' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fr-contact__note"} -->
+<p class="fr-contact__note"><a href="<?php echo esc_url( $rentnest_flats ); ?>"><?php esc_html_e( 'Request a time on any flat page →', 'rentnest' ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

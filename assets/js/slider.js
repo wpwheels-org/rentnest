@@ -22,7 +22,7 @@
 	}, cfg.i18n );
 	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 	// Phones: slides scroll normally and the controls are hidden (theme.css), so auto-slide stays off there.
-	const small = window.matchMedia( '(max-width: 781px), (max-height: 600px)' );
+	const small = window.matchMedia( '(max-width: 781px), (max-height: 600px), (max-width: 960px) and (max-height: 800px)' ); // Keep in sync with theme.css.
 	const pad = ( n ) => ( n < 10 ? '0' : '' ) + n;
 
 	document.documentElement.classList.add( 'fr-snap' );
