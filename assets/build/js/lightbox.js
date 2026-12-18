@@ -1,1 +1,355 @@
-!function(){"use strict";const t=document.querySelectorAll("[data-fr-lightbox]");if(!t.length||"function"!=typeof window.HTMLDialogElement)return;const e=Object.assign({dialog:"Photo gallery",close:"Close gallery",previous:"Previous photo",next:"Next photo",zoomIn:"Zoom in",zoomOut:"Zoom out",thumbs:"All photos",photo:"Photo %s",position:"Photo %1$s of %2$s"},window.rentnestLightbox||{}),n=(t,...e)=>e.reduce((t,e,n)=>t.replace("%"+(n+1)+"$s",e).replace("%s",e),t),l="rtl"===document.documentElement.dir,o=t=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="${t}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,a="M15 5l-7 7 7 7",r="M9 5l7 7-7 7",s=document.createElement("dialog");s.className="fr-lb",s.setAttribute("aria-label",e.dialog),s.innerHTML=`\n\t\t<div class="fr-lb__bar">\n\t\t\t<p class="fr-lb__count" aria-hidden="true"></p>\n\t\t\t<div class="fr-lb__tools">\n\t\t\t\t<button type="button" class="fr-lb__btn fr-lb__zoom" aria-pressed="false" aria-label="${e.zoomIn}">${o("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16l-4-4M8 11h6M11 8v6")}</button>\n\t\t\t\t<button type="button" class="fr-lb__btn fr-lb__close" aria-label="${e.close}">${o("M6 6l12 12M18 6L6 18")}</button>\n\t\t\t</div>\n\t\t</div>\n\t\t<div class="fr-lb__stage">\n\t\t\t<figure class="fr-lb__figure">\n\t\t\t\t<img class="fr-lb__img" alt="" decoding="async" draggable="false">\n\t\t\t\t<figcaption class="fr-lb__caption"></figcaption>\n\t\t\t</figure>\n\t\t\t<button type="button" class="fr-lb__btn fr-lb__nav fr-lb__nav--prev" aria-label="${e.previous}">${o(l?r:a)}</button>\n\t\t\t<button type="button" class="fr-lb__btn fr-lb__nav fr-lb__nav--next" aria-label="${e.next}">${o(l?a:r)}</button>\n\t\t</div>\n\t\t<div class="fr-lb__thumbs" role="group" aria-label="${e.thumbs}"></div>\n\t\t<p class="screen-reader-text" aria-live="polite"></p>`,document.body.appendChild(s);const i=t=>s.querySelector(t),c=i(".fr-lb__stage"),d=i(".fr-lb__figure"),u=i(".fr-lb__img"),b=i(".fr-lb__caption"),h=i(".fr-lb__count"),f=i("[aria-live]"),m=i(".fr-lb__thumbs"),p=i(".fr-lb__zoom"),g=i(".fr-lb__nav--prev"),_=i(".fr-lb__nav--next");let y=[],v=0,x=null;const M={on:!1,scale:1,x:0,y:0};function w(t){const e=y[(t+y.length)%y.length],n=new Image;n.sizes="100vw",n.srcset=e.srcset,n.src=e.src}function E(t){v=(t+y.length)%y.length;const l=y[v];z(),c.classList.add("is-loading"),u.onload=()=>c.classList.remove("is-loading"),u.removeAttribute("srcset"),u.src=l.src,u.width=l.w,u.height=l.h,u.sizes="100vw",l.srcset&&(u.srcset=l.srcset),u.alt=l.alt,u.complete&&c.classList.remove("is-loading"),b.textContent=l.caption,b.hidden=!l.caption,h.textContent=`${v+1} / ${y.length}`,f.textContent=n(e.position,v+1,y.length)+(l.alt?": "+l.alt:"");const o=y.length<2;g.hidden=o,_.hidden=o,m.hidden=o,m.querySelectorAll("button").forEach((t,e)=>{e===v?(t.setAttribute("aria-current","true"),t.scrollIntoView({block:"nearest",inline:"center"})):t.removeAttribute("aria-current")}),o||(w(v+1),w(v-1))}function L(){const t=u.getBoundingClientRect(),e=u.naturalWidth||y[v].w,n=u.naturalHeight||y[v].h,l=Math.min(t.width/e,t.height/n);return{w:e*l,h:n*l,box:t}}function $(){const{w:t,h:e}=L(),n=Math.max(0,(t*M.scale-c.clientWidth)/2),l=Math.max(0,(e*M.scale-c.clientHeight)/2);M.x=Math.max(-n,Math.min(n,M.x)),M.y=Math.max(-l,Math.min(l,M.y))}function A(){u.style.transform=M.on?`translate(${M.x}px, ${M.y}px) scale(${M.scale})`:"",c.classList.toggle("is-zoomed",M.on),p.setAttribute("aria-pressed",M.on?"true":"false"),p.setAttribute("aria-label",M.on?e.zoomOut:e.zoomIn)}function k(t,e,n){if(M.on=t,t){const{w:t,box:l}=L();M.scale=Math.min(3,Math.max(2,(u.naturalWidth||t)/t));const o=(e??l.left+l.width/2)-(l.left+l.width/2),a=(n??l.top+l.height/2)-(l.top+l.height/2);M.x=-o*(M.scale-1),M.y=-a*(M.scale-1),$()}else M.scale=1,M.x=0,M.y=0;A()}function z(){M.on&&k(!1)}let C=null;function I(t){if(!C||t.pointerId!==C.id)return;const e=t.clientX-C.x,n=t.clientY-C.y,{moved:o,target:a}=C;C=null,u.style.transition="",d.style.transition="",d.style.transform="",d.style.opacity="","pointercancel"!==t.type&&(o?M.on||y.length<1||(Math.abs(e)>50&&Math.abs(e)>Math.abs(n)&&y.length>1?E(v+(e<0!==l?1:-1)):n>90&&n>Math.abs(e)&&s.close()):a===u?k(!M.on,t.clientX,t.clientY):M.on||a!==c&&a!==d||s.close())}c.addEventListener("pointerdown",t=>{0!==t.button||t.target.closest("button")||(C={id:t.pointerId,target:t.target,x:t.clientX,y:t.clientY,zx:M.x,zy:M.y,moved:!1},c.setPointerCapture(t.pointerId))}),c.addEventListener("pointermove",t=>{if(!C||t.pointerId!==C.id)return;const e=t.clientX-C.x,n=t.clientY-C.y;Math.abs(e)+Math.abs(n)>6&&(C.moved=!0),M.on?(M.x=C.zx+e,M.y=C.zy+n,$(),u.style.transition="none",A()):C.moved&&(d.style.transition="none",d.style.transform=Math.abs(e)>Math.abs(n)?`translateX(${e}px)`:`translateY(${Math.max(0,n)}px)`,d.style.opacity=Math.abs(n)>Math.abs(e)?String(Math.max(.4,1-n/400)):"")}),c.addEventListener("pointerup",I),c.addEventListener("pointercancel",I),g.addEventListener("click",()=>E(v-1)),_.addEventListener("click",()=>E(v+1)),p.addEventListener("click",()=>k(!M.on)),i(".fr-lb__close").addEventListener("click",()=>s.close()),s.addEventListener("keydown",t=>{const e=l?"ArrowRight":"ArrowLeft",n=l?"ArrowLeft":"ArrowRight";if(t.key===e&&y.length>1)E(v-1);else if(t.key===n&&y.length>1)E(v+1);else if("Home"===t.key)E(0);else if("End"===t.key)E(y.length-1);else{if("Escape"!==t.key||!M.on)return;k(!1)}t.preventDefault()}),window.addEventListener("resize",()=>{M.on&&($(),A())}),s.addEventListener("close",()=>{z(),document.documentElement.classList.remove("fr-lb-open"),x&&x.focus({preventScroll:!0})}),t.forEach(t=>{let l;try{l=JSON.parse(t.getAttribute("data-fr-lightbox"))}catch(t){return}if(!Array.isArray(l)||!l.length)return;const o=Array.prototype.slice.call(t.querySelectorAll(".fr-gallery__item"));t.addEventListener("click",t=>{const a=t.target.closest(".fr-gallery__item");!a||0!==t.button||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(t.preventDefault(),x=a,y!==l&&(y=l,m.textContent="",y.forEach((t,l)=>{const o=document.createElement("button");o.type="button",o.className="fr-lb__thumb",o.setAttribute("aria-label",n(e.photo,l+1)+(t.alt?": "+t.alt:""));const a=document.createElement("img");a.src=t.thumb,a.alt="",a.loading="lazy",o.appendChild(a),o.addEventListener("click",()=>E(l)),m.appendChild(o)})),document.documentElement.classList.add("fr-lb-open"),s.showModal(),E(Math.min(o.indexOf(a),y.length-1)),i(".fr-lb__close").focus())})})}();
+/******/ (() => { // webpackBootstrap
+/*!*******************************!*\
+  !*** ./assets/js/lightbox.js ***!
+  \*******************************/
+/**
+ * RentNest gallery lightbox.
+ * Opens the flat gallery in a full-screen <dialog>: previous/next, thumbnails, captions, keyboard,
+ * swipe (left/right to browse, down to close) and click-to-zoom with drag to pan.
+ * Progressive enhancement: without this script each tile links to the full-size image.
+ */
+(function () {
+  'use strict';
+
+  const galleries = document.querySelectorAll('[data-fr-lightbox]');
+  if (!galleries.length || typeof window.HTMLDialogElement !== 'function') {
+    return;
+  }
+  const t = Object.assign({
+    dialog: 'Photo gallery',
+    close: 'Close gallery',
+    previous: 'Previous photo',
+    next: 'Next photo',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    thumbs: 'All photos',
+    photo: 'Photo %s',
+    position: 'Photo %1$s of %2$s'
+  }, window.rentnestLightbox || {});
+  const fmt = (s, ...args) => args.reduce((out, a, i) => out.replace('%' + (i + 1) + '$s', a).replace('%s', a), s);
+  const rtl = document.documentElement.dir === 'rtl';
+  const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const ICONS = {
+    close: 'M6 6l12 12M18 6L6 18',
+    prev: 'M15 5l-7 7 7 7',
+    next: 'M9 5l7 7-7 7',
+    zoom: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16l-4-4M8 11h6M11 8v6'
+  };
+
+  /* ---- Dialog (built once, shared by every gallery on the page) ---- */
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fr-lb';
+  dialog.setAttribute('aria-label', t.dialog);
+  dialog.innerHTML = `
+		<div class="fr-lb__bar">
+			<p class="fr-lb__count" aria-hidden="true"></p>
+			<div class="fr-lb__tools">
+				<button type="button" class="fr-lb__btn fr-lb__zoom" aria-pressed="false" aria-label="${t.zoomIn}">${icon(ICONS.zoom)}</button>
+				<button type="button" class="fr-lb__btn fr-lb__close" aria-label="${t.close}">${icon(ICONS.close)}</button>
+			</div>
+		</div>
+		<div class="fr-lb__stage">
+			<figure class="fr-lb__figure">
+				<img class="fr-lb__img" alt="" decoding="async" draggable="false">
+				<figcaption class="fr-lb__caption"></figcaption>
+			</figure>
+			<button type="button" class="fr-lb__btn fr-lb__nav fr-lb__nav--prev" aria-label="${t.previous}">${icon(rtl ? ICONS.next : ICONS.prev)}</button>
+			<button type="button" class="fr-lb__btn fr-lb__nav fr-lb__nav--next" aria-label="${t.next}">${icon(rtl ? ICONS.prev : ICONS.next)}</button>
+		</div>
+		<div class="fr-lb__thumbs" role="group" aria-label="${t.thumbs}"></div>
+		<p class="screen-reader-text" aria-live="polite"></p>`;
+  document.body.appendChild(dialog);
+  const $ = sel => dialog.querySelector(sel);
+  const stage = $('.fr-lb__stage');
+  const figure = $('.fr-lb__figure');
+  const img = $('.fr-lb__img');
+  const caption = $('.fr-lb__caption');
+  const count = $('.fr-lb__count');
+  const live = $('[aria-live]');
+  const thumbs = $('.fr-lb__thumbs');
+  const zoomBtn = $('.fr-lb__zoom');
+  const prevBtn = $('.fr-lb__nav--prev');
+  const nextBtn = $('.fr-lb__nav--next');
+  let items = [];
+  let index = 0;
+  let opener = null;
+  const zoom = {
+    on: false,
+    scale: 1,
+    x: 0,
+    y: 0
+  };
+
+  /* ---- Rendering ---- */
+  function preload(i) {
+    const it = items[(i + items.length) % items.length];
+    const pre = new Image();
+    pre.sizes = '100vw';
+    pre.srcset = it.srcset;
+    pre.src = it.src;
+  }
+  function show(i) {
+    index = (i + items.length) % items.length;
+    const it = items[index];
+    resetZoom();
+    stage.classList.add('is-loading');
+    img.onload = () => stage.classList.remove('is-loading');
+    img.removeAttribute('srcset');
+    img.src = it.src;
+    img.width = it.w;
+    img.height = it.h;
+    img.sizes = '100vw';
+    if (it.srcset) {
+      img.srcset = it.srcset;
+    }
+    img.alt = it.alt;
+    if (img.complete) {
+      stage.classList.remove('is-loading');
+    }
+    caption.textContent = it.caption;
+    caption.hidden = !it.caption;
+    count.textContent = `${index + 1} / ${items.length}`;
+    live.textContent = fmt(t.position, index + 1, items.length) + (it.alt ? ': ' + it.alt : '');
+    const single = items.length < 2;
+    prevBtn.hidden = single;
+    nextBtn.hidden = single;
+    thumbs.hidden = single;
+    thumbs.querySelectorAll('button').forEach((b, n) => {
+      if (n === index) {
+        b.setAttribute('aria-current', 'true');
+        b.scrollIntoView({
+          block: 'nearest',
+          inline: 'center'
+        });
+      } else {
+        b.removeAttribute('aria-current');
+      }
+    });
+    if (!single) {
+      preload(index + 1);
+      preload(index - 1);
+    }
+  }
+  function buildThumbs() {
+    thumbs.textContent = '';
+    items.forEach((it, n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fr-lb__thumb';
+      b.setAttribute('aria-label', fmt(t.photo, n + 1) + (it.alt ? ': ' + it.alt : ''));
+      const im = document.createElement('img');
+      im.src = it.thumb;
+      im.alt = '';
+      im.loading = 'lazy';
+      b.appendChild(im);
+      b.addEventListener('click', () => show(n));
+      thumbs.appendChild(b);
+    });
+  }
+
+  /* ---- Zoom and pan ---- */
+  function contentSize() {
+    // The image box is object-fit: contain; work out the size of the picture inside it.
+    const box = img.getBoundingClientRect();
+    const w = img.naturalWidth || items[index].w;
+    const h = img.naturalHeight || items[index].h;
+    const fit = Math.min(box.width / w, box.height / h);
+    return {
+      w: w * fit,
+      h: h * fit,
+      box
+    };
+  }
+  function clampPan() {
+    const {
+      w,
+      h
+    } = contentSize();
+    const maxX = Math.max(0, (w * zoom.scale - stage.clientWidth) / 2);
+    const maxY = Math.max(0, (h * zoom.scale - stage.clientHeight) / 2);
+    zoom.x = Math.max(-maxX, Math.min(maxX, zoom.x));
+    zoom.y = Math.max(-maxY, Math.min(maxY, zoom.y));
+  }
+  function applyZoom() {
+    img.style.transform = zoom.on ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` : '';
+    stage.classList.toggle('is-zoomed', zoom.on);
+    zoomBtn.setAttribute('aria-pressed', zoom.on ? 'true' : 'false');
+    zoomBtn.setAttribute('aria-label', zoom.on ? t.zoomOut : t.zoomIn);
+  }
+  function setZoom(on, cx, cy) {
+    zoom.on = on;
+    if (on) {
+      const {
+        w,
+        box
+      } = contentSize();
+      // Natural size where the photo is big enough, at least 2× and at most 3×.
+      zoom.scale = Math.min(3, Math.max(2, (img.naturalWidth || w) / w));
+      const ox = (cx ?? box.left + box.width / 2) - (box.left + box.width / 2);
+      const oy = (cy ?? box.top + box.height / 2) - (box.top + box.height / 2);
+      zoom.x = -ox * (zoom.scale - 1);
+      zoom.y = -oy * (zoom.scale - 1);
+      clampPan();
+    } else {
+      zoom.scale = 1;
+      zoom.x = 0;
+      zoom.y = 0;
+    }
+    applyZoom();
+  }
+  function resetZoom() {
+    if (zoom.on) {
+      setZoom(false);
+    }
+  }
+
+  /* ---- Pointer: tap to zoom, drag to pan, swipe to browse or close ---- */
+  let drag = null;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button')) {
+      return;
+    }
+    drag = {
+      id: e.pointerId,
+      target: e.target,
+      x: e.clientX,
+      y: e.clientY,
+      zx: zoom.x,
+      zy: zoom.y,
+      moved: false
+    };
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) {
+      return;
+    }
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) {
+      drag.moved = true;
+    }
+    if (zoom.on) {
+      zoom.x = drag.zx + dx;
+      zoom.y = drag.zy + dy;
+      clampPan();
+      img.style.transition = 'none';
+      applyZoom();
+    } else if (drag.moved) {
+      figure.style.transition = 'none';
+      figure.style.transform = Math.abs(dx) > Math.abs(dy) ? `translateX(${dx}px)` : `translateY(${Math.max(0, dy)}px)`;
+      figure.style.opacity = Math.abs(dy) > Math.abs(dx) ? String(Math.max(0.4, 1 - dy / 400)) : '';
+    }
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) {
+      return;
+    }
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    // Pointer capture retargets pointerup to the stage, so use where the press started.
+    const {
+      moved,
+      target
+    } = drag;
+    drag = null;
+    img.style.transition = '';
+    figure.style.transition = '';
+    figure.style.transform = '';
+    figure.style.opacity = '';
+    if (e.type === 'pointercancel') {
+      return;
+    }
+    if (!moved) {
+      if (target === img) {
+        setZoom(!zoom.on, e.clientX, e.clientY);
+      } else if (!zoom.on && (target === stage || target === figure)) {
+        dialog.close(); // Tap on the backdrop around the photo.
+      }
+      return;
+    }
+    if (zoom.on || items.length < 1) {
+      return;
+    }
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && items.length > 1) {
+      show(index + (dx < 0 !== rtl ? 1 : -1));
+    } else if (dy > 90 && dy > Math.abs(dx)) {
+      dialog.close();
+    }
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  /* ---- Buttons and keys ---- */
+  prevBtn.addEventListener('click', () => show(index - 1));
+  nextBtn.addEventListener('click', () => show(index + 1));
+  zoomBtn.addEventListener('click', () => setZoom(!zoom.on));
+  $('.fr-lb__close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', e => {
+    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const fwd = rtl ? 'ArrowLeft' : 'ArrowRight';
+    if (e.key === back && items.length > 1) {
+      show(index - 1);
+    } else if (e.key === fwd && items.length > 1) {
+      show(index + 1);
+    } else if (e.key === 'Home') {
+      show(0);
+    } else if (e.key === 'End') {
+      show(items.length - 1);
+    } else if (e.key === 'Escape' && zoom.on) {
+      setZoom(false); // First Escape zooms out, the next one closes.
+    } else {
+      return;
+    }
+    e.preventDefault();
+  });
+  window.addEventListener('resize', () => {
+    if (zoom.on) {
+      clampPan();
+      applyZoom();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    resetZoom();
+    document.documentElement.classList.remove('fr-lb-open');
+    if (opener) {
+      opener.focus({
+        preventScroll: true
+      });
+    }
+  });
+
+  /* ---- Open from a gallery tile ---- */
+  galleries.forEach(gallery => {
+    let list;
+    try {
+      list = JSON.parse(gallery.getAttribute('data-fr-lightbox'));
+    } catch (err) {
+      return;
+    }
+    if (!Array.isArray(list) || !list.length) {
+      return;
+    }
+    const tiles = Array.prototype.slice.call(gallery.querySelectorAll('.fr-gallery__item'));
+    gallery.addEventListener('click', e => {
+      const tile = e.target.closest('.fr-gallery__item');
+      // Let modified clicks (new tab, download) do their normal thing.
+      if (!tile || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      e.preventDefault();
+      opener = tile;
+      if (items !== list) {
+        items = list;
+        buildThumbs();
+      }
+      document.documentElement.classList.add('fr-lb-open');
+      dialog.showModal();
+      show(Math.min(tiles.indexOf(tile), items.length - 1));
+      $('.fr-lb__close').focus();
+    });
+  });
+})();
+/******/ })()
+;
+//# sourceMappingURL=lightbox.js.map
