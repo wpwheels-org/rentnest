@@ -1,8 +1,12 @@
 === RentNest ===
+Contributors: wpwheels
+Tags: full-site-editing, block-patterns, one-column, wide-blocks, custom-colors, editor-style
 Requires at least: 6.6
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
+Stable tag: 1.0.0
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Full-screen, floor-by-floor block (FSE) theme for a house with three rental flats.
 
@@ -39,3 +43,7 @@ Set autoplay to 0 to turn auto-slide off. Visitors with "reduce motion" get no p
 == Editing ==
 Header, footer, hero slide and contact slide are patterns you can edit in the Site Editor.
 Replace the [bracketed placeholders] (address, phone, neighbourhood) with your details.
+
+== Copyright ==
+RentNest WordPress Theme, (C) 2026 wpwheels.
+RentNest is distributed under the terms of the GNU GPL v2 or later.

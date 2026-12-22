@@ -102,10 +102,33 @@ add_filter( 'body_class', 'rentnest_body_class' );
  * @return string
  */
 function rentnest_backdrop_fallback( $url, $floor ) {
-	$floor = max( 1, min( 3, (int) $floor ) );
+	// Three illustrations; floors beyond them (and ground/basement floors) cycle through.
+	$floor = ( ( ( (int) $floor - 1 ) % 3 ) + 3 ) % 3 + 1;
 	return $url ? $url : get_theme_file_uri( 'assets/images/floor' . $floor . '.svg' );
 }
-add_filter( 'frc_backdrop_fallback', 'rentnest_backdrop_fallback', 10, 2 );
+add_filter( 'rentnest_core_backdrop_fallback', 'rentnest_backdrop_fallback', 10, 2 );
+
+/**
+ * Floors that have a published flat, lowest first: number => name.
+ *
+ * Comes from the floors managed under Flats → Floors in the companion plugin; without
+ * the plugin the house falls back to its original three floors.
+ *
+ * @return array<int,string>
+ */
+function rentnest_floor_links(): array {
+	if ( function_exists( 'rentnest_core_used_floors' ) ) {
+		$floors = wp_list_pluck( rentnest_core_used_floors(), 'label', 'value' );
+		if ( $floors ) {
+			return $floors;
+		}
+	}
+	return [
+		1 => __( 'First floor', 'rentnest' ),
+		2 => __( 'Second floor', 'rentnest' ),
+		3 => __( 'Third floor', 'rentnest' ),
+	];
+}
 
 /**
  * Pattern category.
@@ -119,10 +142,33 @@ function rentnest_pattern_category(): void {
 add_action( 'init', 'rentnest_pattern_category' );
 
 /**
+ * Style choices for the floor stack: a solid card (default) or frosted glass for use over photos.
+ * The hero pattern's existing "fr-glass" class keeps working alongside the Glass style.
+ */
+function rentnest_block_styles(): void {
+	register_block_style(
+		'flatrent/floor-stack',
+		[
+			'name'       => 'card',
+			'label'      => __( 'Card', 'rentnest' ),
+			'is_default' => true,
+		]
+	);
+	register_block_style(
+		'flatrent/floor-stack',
+		[
+			'name'  => 'glass',
+			'label' => __( 'Glass', 'rentnest' ),
+		]
+	);
+}
+add_action( 'init', 'rentnest_block_styles' );
+
+/**
  * Remind the admin to activate the companion plugin.
  */
 function rentnest_plugin_notice(): void {
-	if ( function_exists( 'frc_flat_view' ) || ! current_user_can( 'activate_plugins' ) ) {
+	if ( function_exists( 'rentnest_core_flat_view' ) || ! current_user_can( 'activate_plugins' ) ) {
 		return;
 	}
 	printf(

@@ -13,7 +13,8 @@
 	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
-			"name": "[Your Name]",
+			"name": "wpwheels",
+			"homepage": "https://wpwheels.com/",
 			"role": "Developer"
 		}
 	],

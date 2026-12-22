@@ -12,14 +12,13 @@
 $rentnest_home    = home_url( '/' );
 $rentnest_archive = get_post_type_archive_link( 'flat' );
 $rentnest_archive = $rentnest_archive ? $rentnest_archive : home_url( '/flats/' );
-$rentnest_links   = [
-	[ __( 'The house', 'rentnest' ), $rentnest_home . '#home' ],
-	[ __( 'First floor', 'rentnest' ), $rentnest_home . '#floor-1' ],
-	[ __( 'Second floor', 'rentnest' ), $rentnest_home . '#floor-2' ],
-	[ __( 'Third floor', 'rentnest' ), $rentnest_home . '#floor-3' ],
-	[ __( 'All flats', 'rentnest' ), $rentnest_archive ],
-	[ __( 'Contact', 'rentnest' ), $rentnest_home . '#contact' ],
-];
+$rentnest_links   = [ [ __( 'The house', 'rentnest' ), $rentnest_home . '#home' ] ];
+// One link per floor that has a flat (the slides carry the #floor-N anchors), lowest first.
+foreach ( rentnest_floor_links() as $rentnest_floor => $rentnest_floor_name ) {
+	$rentnest_links[] = [ $rentnest_floor_name, $rentnest_home . '#floor-' . $rentnest_floor ];
+}
+$rentnest_links[] = [ __( 'All flats', 'rentnest' ), $rentnest_archive ];
+$rentnest_links[] = [ __( 'Contact', 'rentnest' ), $rentnest_home . '#contact' ];
 ?>
 <!-- wp:group {"className":"fr-header","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group fr-header"><!-- wp:site-title {"level":0,"className":"fr-logo"} /-->
@@ -34,7 +33,8 @@ $rentnest_links   = [
 <!-- wp:navigation {"overlayMenu":"always","className":"fr-menu","layout":{"type":"flex","orientation":"vertical"}} -->
 <?php
 foreach ( $rentnest_links as $rentnest_link ) {
-	echo '<!-- wp:navigation-link ' . wp_json_encode(
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block attributes, escaped for a block comment.
+	echo '<!-- wp:navigation-link ' . serialize_block_attributes(
 		[
 			'label'          => $rentnest_link[0],
 			'url'            => $rentnest_link[1],

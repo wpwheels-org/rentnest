@@ -12,7 +12,7 @@
 ?>
 <!-- wp:group {"align":"wide","className":"fr-archive__head","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide fr-archive__head"><!-- wp:paragraph {"className":"fr-eyebrow"} -->
-<p class="fr-eyebrow"><?php esc_html_e( 'First · Second · Third floor', 'rentnest' ); ?></p>
+<p class="fr-eyebrow"><?php echo esc_html( implode( ' · ', rentnest_floor_links() ) ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"fr-archive__title"} -->

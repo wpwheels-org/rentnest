@@ -699,6 +699,12 @@ html.fr-snap {
   animation: fr-rise 0.7s var(--fr-ease) 0.24s both;
 }
 
+/* Site Editor: the block's preview wrapper, not the figure, is the grid item. */
+.fr-house > .frc-editor-preview {
+  justify-self: end;
+  width: 100%;
+}
+
 .fr-hero-ctas {
   gap: 0.75rem;
   margin-top: 0.25rem !important;
@@ -819,8 +825,19 @@ html.fr-snap {
   .fr-house .fr-lead {
     font-size: 1rem;
   }
+  .fr-house .fr-stack {
+    --fr-stack-pad: 1rem;
+  }
+  .fr-house .fr-stack__head {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.625rem;
+  }
   .fr-house .fr-stack__floor > a {
-    min-height: 4.25rem;
+    min-height: 4rem;
+    padding-block: 0.5rem;
+  }
+  .fr-house .fr-stack__base {
+    margin-top: 0.75rem;
   }
   .fr-hero-facts {
     padding-top: 1rem;
@@ -840,23 +857,14 @@ html.fr-snap {
 /* Small laptops / tablet landscape: keep two columns with a slimmer directory. */
 @media (max-width: 1180px) {
   .fr-house {
-    grid-template-columns: minmax(0, 1fr) minmax(18.5rem, 20rem);
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
     column-gap: 2rem;
   }
   .fr-hero-title {
     font-size: clamp(2.75rem, 6.4vw, 5.5rem);
   }
-  .fr-house .fr-stack__floor > a {
-    min-height: 4rem;
-    gap: 0.75rem;
-    padding-inline: 0.875rem;
-  }
-  .fr-house .fr-stack__num {
-    width: 2.5rem;
-    font-size: 1.625rem;
-  }
-  .fr-house .fr-stack__flat {
-    font-size: 0.875rem;
+  .fr-house .fr-stack {
+    --fr-stack-pad: 1rem;
   }
 }
 /* Tablet portrait: directory moves under the text. Phone: everything stacks, facts in two columns. */
@@ -865,7 +873,8 @@ html.fr-snap {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }
-  .fr-house .fr-stack {
+  .fr-house .fr-stack,
+  .fr-house > .frc-editor-preview {
     justify-self: start;
     max-width: 30rem;
   }
@@ -895,80 +904,314 @@ html.fr-snap {
   color: var(--fr-ink);
 }
 
-/* House floor stack block */
+/* ---------------------------------------------------------------------------
+   House floor stack block (flatrent/floor-stack)
+   Default "card": a solid night panel with one tile per floor.
+   "Glass" (.fr-glass class or the Glass block style): the same layout on a
+   frosted, translucent panel for use over photos.
+   In the editor the style class sits on the preview wrapper, hence the
+   descendant selectors.
+--------------------------------------------------------------------------- */
 .fr-stack {
+  --fr-stack-pad: 1.25rem;
+  --fr-stack-tile: rgba(255, 255, 255, 0.045);
+  --fr-stack-tile-hover: rgba(255, 255, 255, 0.1);
+  --fr-stack-tile-line: rgba(255, 255, 255, 0.09);
   flex: 1 1 22rem;
+  box-sizing: border-box;
   max-width: 27.5rem;
+  container-type: inline-size;
   margin: 0;
+  padding: var(--fr-stack-pad);
+  border: 1px solid var(--fr-on-dark-line);
+  border-radius: var(--fr-radius-lg);
+  background: var(--fr-night);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
   color: var(--fr-surface);
 }
 
-.fr-stack.fr-glass {
-  padding: 1.375rem 1.625rem 1.625rem;
-  border-radius: var(--fr-radius-md);
-  background: rgba(12, 18, 16, 0.5);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+:is(.fr-glass, .is-style-glass) .fr-stack,
+.fr-stack:is(.fr-glass, .is-style-glass) {
+  --fr-stack-tile: rgba(255, 255, 255, 0.06);
+  --fr-stack-tile-hover: rgba(255, 255, 255, 0.13);
+  --fr-stack-tile-line: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(160deg, rgba(20, 28, 25, 0.74) 0%, rgba(11, 16, 15, 0.66) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 70px -28px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
 }
 
-.fr-stack__roof {
-  display: block;
-  width: 100%;
-  height: auto;
+/* Head: title + live availability count */
+.fr-stack__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0 0.125rem 0.875rem;
+  border-bottom: 1px solid var(--fr-stack-tile-line);
 }
 
+.fr-stack__title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fr-on-dark-muted);
+}
+
+.fr-stack__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--fr-radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fr-on-dark);
+}
+
+.fr-stack__count--open {
+  background: rgba(159, 211, 188, 0.16);
+  color: var(--fr-mint);
+}
+
+.fr-stack__pulse {
+  position: relative;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.fr-stack__count--open .fr-stack__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: fr-stack-pulse 2.4s ease-out infinite;
+}
+
+@keyframes fr-stack-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+/* Floors: one tile each */
 .fr-stack__floors {
+  display: grid;
+  gap: 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 2px solid currentColor;
-  border-top: 0;
 }
 
-.fr-stack__floors li + li {
-  border-top: 2px solid currentColor;
+.fr-stack__floor {
+  margin: 0;
 }
 
 .fr-stack__floor > a {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
-  min-height: 5.5rem;
-  padding: 0 1.25rem;
+  gap: 0.875rem;
+  min-height: 4.5rem;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--fr-stack-tile-line);
+  border-radius: var(--fr-radius-sm);
+  background: var(--fr-stack-tile);
   color: inherit;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--fr-ease);
 }
 
-.fr-stack__floor > a:hover {
-  background: rgba(255, 255, 255, 0.08);
+.fr-stack__floor > a:hover,
+.fr-stack__floor > a:focus-visible {
+  border-color: rgba(159, 211, 188, 0.55);
+  background: var(--fr-stack-tile-hover);
   color: inherit;
+  transform: translateX(-0.25rem);
+}
+
+.fr-stack__floor > a:focus-visible {
+  outline: 2px solid var(--fr-mint);
+  outline-offset: 2px;
 }
 
 .fr-stack__num {
-  width: 3.25rem;
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 800;
+  line-height: 1;
   letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-stack__floor--available .fr-stack__num {
+  color: var(--fr-mint);
+}
+
+.fr-stack__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .fr-stack__name {
-  flex: 1;
-  font-weight: 700;
   font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
-.fr-stack__flat {
+.fr-stack__meta {
+  font-size: 0.8125rem;
   font-weight: 500;
-  opacity: 0.75;
+  line-height: 1.3;
+  color: var(--fr-on-dark-muted);
 }
 
+.fr-stack__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.375rem;
+  text-align: end;
+}
+
+.fr-stack__rent {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-stack__per {
+  margin-inline-start: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fr-on-dark-muted);
+}
+
+/* Status pill: tuned for dark panels, colour-coded dot plus text (never colour alone). */
+.fr-stack__flat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5625rem;
+  border-radius: var(--fr-radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--fr-on-dark);
+}
+
+.fr-stack__dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: #9aa49f;
+  flex: none;
+}
+
+.fr-stack__floor--available .fr-stack__flat {
+  background: rgba(159, 211, 188, 0.16);
+  color: #bfe8d5;
+}
+
+.fr-stack__floor--available .fr-stack__dot {
+  background: #6fd3a5;
+}
+
+.fr-stack__floor--soon .fr-stack__flat {
+  background: rgba(240, 164, 58, 0.16);
+  color: #f6cf98;
+}
+
+.fr-stack__floor--soon .fr-stack__dot {
+  background: #f0a43a;
+}
+
+.fr-stack__floor--reserved .fr-stack__flat {
+  background: rgba(125, 156, 240, 0.18);
+  color: #c3d0f5;
+}
+
+.fr-stack__floor--reserved .fr-stack__dot {
+  background: #8aa6f2;
+}
+
+/* Occupied / maintenance: quieter tile, still fully legible. */
+.fr-stack__floor--occupied > a,
+.fr-stack__floor--maintenance > a {
+  background: transparent;
+}
+
+.fr-stack__floor--occupied .fr-stack__num,
+.fr-stack__floor--maintenance .fr-stack__num {
+  color: var(--fr-on-dark-muted);
+}
+
+/* Ground line: the house "sits" on a thin mint rule. */
 .fr-stack__base {
-  height: 0.5rem;
-  margin: 0 -0.75rem;
-  background: currentColor;
+  height: 3px;
+  margin: 1rem 0.125rem 0;
+  border-radius: var(--fr-radius-pill);
+  background: linear-gradient(90deg, var(--fr-mint), rgba(159, 211, 188, 0));
+  opacity: 0.7;
 }
 
+/* Without details: a compact single-line directory. */
+.fr-stack:not(.fr-stack--details) .fr-stack__floor > a {
+  min-height: 3.75rem;
+}
+
+.fr-stack:not(.fr-stack--details) .fr-stack__aside {
+  flex-direction: row;
+}
+
+/* Narrow containers: keep the rent/status column readable. */
+@container (max-width: 22rem) {
+  .fr-stack__floor > a {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    gap: 0.625rem;
+    padding-inline: 0.75rem;
+  }
+  .fr-stack__num {
+    font-size: 1.375rem;
+  }
+}
+/* Very narrow (small phones): rent and status move under the name. */
+@container (max-width: 19rem) {
+  .fr-stack__floor > a {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+  .fr-stack__aside {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    text-align: start;
+  }
+}
 /* Compact facts on slides */
 .fr-facts {
   margin: 0;
@@ -1256,6 +1499,10 @@ html.fr-snap {
     height: auto;
     min-height: 100svh;
   }
+  /* Slides scroll like a normal page here, so keep the text fully visible while reading. */
+  .fr-layer-fg {
+    opacity: 1;
+  }
   .fr-slide__inner {
     padding: 6.5rem var(--fr-gutter) 6.5rem;
     align-items: flex-end;
@@ -1292,8 +1539,16 @@ html.fr-snap {
   }
   .fr-house__text > *,
   .fr-house .fr-stack,
-  .fr-hero-facts {
+  .fr-hero-facts,
+  .fr-stack__count--open .fr-stack__pulse::after {
     animation: none;
+  }
+  .fr-stack__floor > a {
+    transition: none;
+  }
+  .fr-stack__floor > a:hover,
+  .fr-stack__floor > a:focus-visible {
+    transform: none;
   }
   .fr-hero-ctas .wp-block-button__link span {
     transition: none;

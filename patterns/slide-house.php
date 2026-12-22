@@ -42,7 +42,7 @@ if ( $rentnest_bg_id ) {
  * The value's own text is the fallback shown when the plugin or flats are missing.
  */
 $rentnest_fact = static function ( string $key, string $label, string $fallback ): void {
-	$binding = wp_json_encode(
+	$binding = serialize_block_attributes(
 		[
 			'className' => 'fr-hero-fact__value',
 			'metadata'  => [
@@ -61,14 +61,14 @@ $rentnest_fact = static function ( string $key, string $label, string $fallback 
 <p class="fr-hero-fact__label"><?php echo esc_html( $label ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph <?php echo $binding; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON block attributes. ?> -->
+<!-- wp:paragraph <?php echo $binding; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block attributes, escaped for a block comment. ?> -->
 <p class="fr-hero-fact__value"><?php echo esc_html( $fallback ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 	<?php
 };
 ?>
-<!-- wp:cover <?php echo wp_json_encode( $rentnest_cover ); ?> -->
+<!-- wp:cover <?php echo serialize_block_attributes( $rentnest_cover ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block attributes, escaped for a block comment. ?> -->
 <section id="home" class="wp-block-cover fr-slide fr-slide--house"><span aria-hidden="true" class="wp-block-cover__background has-night-background-color has-background-dim"></span><img class="wp-block-cover__image-background<?php echo $rentnest_bg_id ? ' wp-image-' . (int) $rentnest_bg_id : ''; ?>" alt="" src="<?php echo esc_url( $rentnest_bg ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:group {"className":"fr-slide__inner fr-layer-fg fr-house","layout":{"type":"default"}} -->
 <div class="wp-block-group fr-slide__inner fr-layer-fg fr-house"><!-- wp:group {"className":"fr-house__text","layout":{"type":"default"}} -->
 <div class="wp-block-group fr-house__text"><!-- wp:paragraph {"className":"fr-eyebrow"} -->

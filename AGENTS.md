@@ -1,7 +1,7 @@
 # RentNest
 
 - WordPress FSE theme in directory `flatrent`; display name/text domain are `RentNest`/`rentnest`. Renaming the directory is not part of the project rename.
-- Theme-owned slugs/prefixes use `rentnest`/`RENTNEST`/`rentnest_`. Plugin-provided blocks stay `wp:flatrent/*`, hook `frc_backdrop_fallback`, and FlatRent Core plugin name; do not rename them.
+- Theme-owned slugs/prefixes use `rentnest`/`RENTNEST`/`rentnest_`. Plugin-provided blocks stay `wp:flatrent/*`, hook `rentnest_core_backdrop_fallback`, and FlatRent Core plugin name; do not rename them.
 
 ## Build and assets
 
