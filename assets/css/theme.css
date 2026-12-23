@@ -356,6 +356,9 @@ html.fr-snap { scroll-snap-type: y mandatory; }
 .fr-has-slider .fr-site-header a,
 .fr-has-slider .fr-site-header button { pointer-events: auto; }
 
+/* The open menu covers the page, so all of it must take the pointer: otherwise the wheel and touch scroll the slide behind. */
+.fr-has-slider .fr-site-header .is-menu-open { pointer-events: auto; }
+
 .fr-has-slider .fr-menu .wp-block-navigation__responsive-container-open { background: var(--fr-surface); color: var(--fr-ink); }
 
 .fr-has-slider.fr-on-light .fr-site-header { color: var(--fr-ink); }
