@@ -19,9 +19,15 @@ foreach ( rentnest_floor_links() as $rentnest_floor => $rentnest_floor_name ) {
 }
 $rentnest_links[] = [ __( 'All flats', 'rentnest' ), $rentnest_archive ];
 $rentnest_links[] = [ __( 'Contact', 'rentnest' ), $rentnest_home . '#contact' ];
+// The companion plugin's logo block shows the site logo over dark slides and the transparent logo on light backgrounds; it shows the site title until a logo is set.
+$rentnest_has_logo = WP_Block_Type_Registry::get_instance()->is_registered( 'flatrent/site-logo' );
 ?>
 <!-- wp:group {"className":"fr-header","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group fr-header"><!-- wp:site-title {"level":0,"className":"fr-logo"} /-->
+<div class="wp-block-group fr-header"><?php if ( $rentnest_has_logo ) : ?>
+<!-- wp:flatrent/site-logo {"className":"fr-logo"} /-->
+<?php else : ?>
+<!-- wp:site-title {"level":0,"className":"fr-logo"} /-->
+<?php endif; ?>
 
 <!-- wp:group {"className":"fr-header__actions","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group fr-header__actions"><!-- wp:buttons {"className":"fr-header__cta"} -->

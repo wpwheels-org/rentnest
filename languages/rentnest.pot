@@ -1,0 +1,503 @@
+# Copyright (C) 2026 wpwheels
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: RentNest 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/rentnest\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T08:45:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Theme Name of the theme
+#: style.css
+#: functions.php:139
+msgid "RentNest"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://wpwheels.com/themes/rentnest/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Full-screen, floor-by-floor block theme for a three-flat rental house. Pairs with the FlatRent Core plugin (flats, availability, inquiries)."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "wpwheels"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://wpwheels.com/"
+msgstr ""
+
+#: functions.php:64
+msgid "Slides"
+msgstr ""
+
+#: functions.php:65
+msgid "Previous floor"
+msgstr ""
+
+#: functions.php:66
+msgid "Next floor"
+msgstr ""
+
+#: functions.php:67
+msgid "Pause auto-slide"
+msgstr ""
+
+#: functions.php:68
+msgid "Play auto-slide"
+msgstr ""
+
+#: functions.php:69
+msgid "Auto"
+msgstr ""
+
+#: functions.php:70
+msgid "Paused"
+msgstr ""
+
+#: functions.php:71
+msgid "Home"
+msgstr ""
+
+#: functions.php:72
+#: patterns/header.php:21
+#: patterns/slide-contact.php:20
+msgid "Contact"
+msgstr ""
+
+#. translators: 1: current slide number, 2: total slides
+#: functions.php:74
+#, php-format
+msgid "Slide %1$s of %2$s"
+msgstr ""
+
+#: functions.php:127
+msgid "First floor"
+msgstr ""
+
+#: functions.php:128
+msgid "Second floor"
+msgstr ""
+
+#: functions.php:129
+msgid "Third floor"
+msgstr ""
+
+#: functions.php:153
+msgid "Card"
+msgstr ""
+
+#: functions.php:161
+msgid "Glass"
+msgstr ""
+
+#: functions.php:176
+msgid "The RentNest theme needs the FlatRent Core plugin for flats, availability and inquiries. Please install and activate it."
+msgstr ""
+
+#. translators: 1: flats available now, 2: total flats
+#: functions.php:234
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: functions.php:250
+msgid "House facts"
+msgstr ""
+
+#: functions.php:383
+msgid "Photo gallery"
+msgstr ""
+
+#: functions.php:384
+msgid "Close gallery"
+msgstr ""
+
+#: functions.php:385
+msgid "Previous photo"
+msgstr ""
+
+#: functions.php:386
+msgid "Next photo"
+msgstr ""
+
+#: functions.php:387
+msgid "Zoom in"
+msgstr ""
+
+#: functions.php:388
+msgid "Zoom out"
+msgstr ""
+
+#: functions.php:389
+msgid "All photos"
+msgstr ""
+
+#. translators: %s: photo number
+#: functions.php:391
+#, php-format
+msgid "Photo %s"
+msgstr ""
+
+#. translators: 1: current photo number, 2: total photos
+#: functions.php:393
+#, php-format
+msgid "Photo %1$s of %2$s"
+msgstr ""
+
+#: patterns/archive-flat.php
+msgctxt "Pattern title"
+msgid "Flats archive content"
+msgstr ""
+
+#: patterns/archive-flat.php
+msgctxt "Pattern description"
+msgid "Heading and flat cards for the /flats/ listing."
+msgstr ""
+
+#: patterns/archive-flat.php:19
+msgid "The flats"
+msgstr ""
+
+#: patterns/archive-flat.php:23
+msgid "One flat on each floor. Availability is set by the owner and checked again when you send a request."
+msgstr ""
+
+#: patterns/archive-flat.php:49
+#: patterns/single-flat.php:55
+#: patterns/single-flat.php:67
+msgid "/ month"
+msgstr ""
+
+#: patterns/archive-flat.php:53
+msgid "Details"
+msgstr ""
+
+#: patterns/archive-flat.php:60
+msgid "No flats are listed right now."
+msgstr ""
+
+#: patterns/archive-head.php
+msgctxt "Pattern title"
+msgid "Archive heading"
+msgstr ""
+
+#: patterns/archive-head.php
+msgctxt "Pattern description"
+msgid "Archive, category and tag title with the term description."
+msgstr ""
+
+#: patterns/archive-head.php:15
+msgid "Archive"
+msgstr ""
+
+#: patterns/back-link.php
+msgctxt "Pattern title"
+msgid "Back to all floors"
+msgstr ""
+
+#: patterns/back-link.php:13
+msgid "All floors"
+msgstr ""
+
+#: patterns/blog-head.php
+msgctxt "Pattern title"
+msgid "Blog heading"
+msgstr ""
+
+#: patterns/blog-head.php
+msgctxt "Pattern description"
+msgid "Heading for the latest-posts page."
+msgstr ""
+
+#: patterns/blog-head.php:15
+msgid "News"
+msgstr ""
+
+#: patterns/blog-head.php:19
+msgid "Latest posts"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/footer.php:17
+#: patterns/slide-contact.php:24
+msgid "Looking for your next home?"
+msgstr ""
+
+#: patterns/footer.php:31
+msgid "Back to the house ↑"
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr ""
+
+#: patterns/header.php:15
+msgid "The house"
+msgstr ""
+
+#: patterns/header.php:20
+msgid "All flats"
+msgstr ""
+
+#: patterns/header.php:35
+msgid "Inquire"
+msgstr ""
+
+#: patterns/page-404.php
+msgctxt "Pattern title"
+msgid "404 content"
+msgstr ""
+
+#: patterns/page-404.php:13
+msgid "Error 404"
+msgstr ""
+
+#: patterns/page-404.php:17
+msgid "This floor doesn’t exist."
+msgstr ""
+
+#: patterns/page-404.php:21
+msgid "The page you were looking for has moved or never existed. Search the site, or head back to the house to see every floor."
+msgstr ""
+
+#: patterns/page-404.php:24
+#: patterns/post-list.php:41
+#: patterns/search-head.php:15
+#: patterns/search-head.php:20
+msgid "Search"
+msgstr ""
+
+#: patterns/page-404.php:24
+#: patterns/post-list.php:41
+#: patterns/search-head.php:20
+msgid "Search the site…"
+msgstr ""
+
+#: patterns/post-list.php
+msgctxt "Pattern title"
+msgid "Post list"
+msgstr ""
+
+#: patterns/post-list.php
+msgctxt "Pattern description"
+msgid "Post cards for the blog, archives and search results, with pagination and a no-results search form."
+msgstr ""
+
+#: patterns/post-list.php:29
+msgid "Newer posts"
+msgstr ""
+
+#: patterns/post-list.php:33
+msgid "Older posts"
+msgstr ""
+
+#: patterns/post-list.php:38
+msgid "Nothing matched. Try a different search, or go back to the house."
+msgstr ""
+
+#: patterns/search-head.php
+msgctxt "Pattern title"
+msgid "Search heading"
+msgstr ""
+
+#: patterns/search-head.php
+msgctxt "Pattern description"
+msgid "Search results title with a search form to refine the query."
+msgstr ""
+
+#: patterns/single-flat.php
+msgctxt "Pattern title"
+msgid "Flat detail content"
+msgstr ""
+
+#: patterns/single-flat.php
+msgctxt "Pattern description"
+msgid "Gallery, status, key facts, utilities, rules, price and inquiry form for one flat."
+msgstr ""
+
+#: patterns/single-flat.php:30
+msgid "Key facts"
+msgstr ""
+
+#: patterns/single-flat.php:36
+msgid "Utilities & facilities"
+msgstr ""
+
+#: patterns/single-flat.php:44
+msgid "House rules & rental conditions"
+msgstr ""
+
+#: patterns/single-post.php
+msgctxt "Pattern title"
+msgid "Single post content"
+msgstr ""
+
+#: patterns/single-post.php
+msgctxt "Pattern description"
+msgid "Post heading, meta, featured image, content, tags, post navigation and comments."
+msgstr ""
+
+#: patterns/single-post.php:30
+msgid "Tags: "
+msgstr ""
+
+#: patterns/single-post.php:32
+#: patterns/single-post.php:33
+msgid "Posts"
+msgstr ""
+
+#: patterns/single-post.php:33
+msgid "Previous"
+msgstr ""
+
+#: patterns/single-post.php:35
+msgid "Next"
+msgstr ""
+
+#: patterns/slide-contact.php
+msgctxt "Pattern title"
+msgid "Home slide – contact"
+msgstr ""
+
+#: patterns/slide-contact.php
+msgctxt "Pattern description"
+msgid "Last full-screen slide: big contact line, details and footer."
+msgstr ""
+
+#: patterns/slide-contact.php:31
+msgid "Visit"
+msgstr ""
+
+#: patterns/slide-contact.php:35
+msgid "Prospect Place, Park Slope, Brooklyn, NY"
+msgstr ""
+
+#: patterns/slide-contact.php:39
+msgid "Exact address sent once your viewing is confirmed."
+msgstr ""
+
+#: patterns/slide-contact.php:45
+msgid "Call"
+msgstr ""
+
+#: patterns/slide-contact.php:53
+msgid "Mon–Fri, 9 am – 6 pm"
+msgstr ""
+
+#: patterns/slide-contact.php:59
+msgid "Every flat has"
+msgstr ""
+
+#: patterns/slide-contact.php:63
+msgid "Water included · Own electricity meter · Fiber-ready internet · Street parking"
+msgstr ""
+
+#: patterns/slide-contact.php:69
+msgid "Viewings"
+msgstr ""
+
+#: patterns/slide-contact.php:73
+msgid "Saturdays 10 am – 1 pm, weekday evenings by appointment"
+msgstr ""
+
+#: patterns/slide-contact.php:77
+msgid "Request a time on any flat page →"
+msgstr ""
+
+#: patterns/slide-contact.php:88
+msgid "Privacy"
+msgstr ""
+
+#: patterns/slide-contact.php:88
+msgid "Owner login"
+msgstr ""
+
+#: patterns/slide-house.php
+msgctxt "Pattern title"
+msgid "Home slide – the house"
+msgstr ""
+
+#: patterns/slide-house.php
+msgctxt "Pattern description"
+msgid "First full-screen slide: location, headline, introduction, two calls to action, live house facts and the floor directory."
+msgstr ""
+
+#: patterns/slide-house.php:75
+msgid "Park Slope, Brooklyn · Three flats for rent"
+msgstr ""
+
+#: patterns/slide-house.php:79
+msgid "Three floors."
+msgstr ""
+
+#: patterns/slide-house.php:79
+msgid "Three homes."
+msgstr ""
+
+#: patterns/slide-house.php:79
+msgid "One house."
+msgstr ""
+
+#: patterns/slide-house.php:83
+msgid "A restored brownstone on Prospect Place, five minutes from Prospect Park and the 7th Avenue subway. One flat on each floor, from a garden one-bedroom to a top floor with a roof terrace."
+msgstr ""
+
+#: patterns/slide-house.php:88
+msgid "See the flats"
+msgstr ""
+
+#: patterns/slide-house.php:92
+msgid "Book a viewing"
+msgstr ""
+
+#: patterns/slide-house.php:102
+msgid "Monthly rent from"
+msgstr ""
+
+#: patterns/slide-house.php:102
+msgid "On request"
+msgstr ""
+
+#: patterns/slide-house.php:103
+msgid "Bedrooms"
+msgstr ""
+
+#: patterns/slide-house.php:104
+msgid "Floor area"
+msgstr ""
+
+#: patterns/slide-house.php:105
+msgid "Available now"
+msgstr ""
+
+#: patterns/slides-flats.php
+msgctxt "Pattern title"
+msgid "Home slides – flats"
+msgstr ""
+
+#: patterns/slides-flats.php
+msgctxt "Pattern description"
+msgid "One full-screen slide per flat, ordered by floor."
+msgstr ""
+
+#: patterns/slides-flats.php:40
+msgid "Add your flats under Flats → Add flat. Each flat becomes a full-screen floor here."
+msgstr ""

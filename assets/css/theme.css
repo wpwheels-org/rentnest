@@ -215,6 +215,29 @@
 
 .fr-header .fr-logo a::after { content: "."; color: var(--fr-mint); }
 
+/* Site logo block: the full stop belongs to the text title only. */
+.fr-sitelogo .wp-block-site-title { margin: 0; }
+
+.fr-sitelogo:not(.fr-sitelogo--text) a { display: block; width: fit-content; }
+
+.fr-header .fr-sitelogo:not(.fr-sitelogo--text) a::after { content: none; }
+
+.fr-sitelogo__img { display: block; max-width: 100%; }
+
+/* Tall or square logos are scaled down to fit, so they never stretch the header over the slide text. */
+.fr-header .fr-sitelogo__img { max-height: 5rem; object-fit: contain; object-position: left center; }
+
+/* With both logos set: the transparent logo on light backgrounds, the site logo over dark slides. */
+.fr-sitelogo--dual .fr-sitelogo__img--default { display: none; }
+
+/* On the slider both logos share one grid cell, so the header keeps its height when they swap. */
+.fr-has-slider .fr-site-header .fr-sitelogo--dual a { display: grid; align-items: center; }
+
+.fr-has-slider .fr-site-header .fr-sitelogo--dual .fr-sitelogo__img { display: block; grid-area: 1 / 1; }
+
+.fr-has-slider:not(.fr-on-light) .fr-site-header .fr-sitelogo--dual .fr-sitelogo__img--transparent,
+.fr-has-slider.fr-on-light .fr-site-header .fr-sitelogo--dual .fr-sitelogo__img--default { visibility: hidden; }
+
 .fr-header__actions { gap: 0.875rem; }
 
 .fr-header__cta .wp-block-button__link {
@@ -1639,6 +1662,15 @@ html.fr-lb-open { overflow: hidden; }
 .editor-styles-wrapper .fr-site-header { position: relative; }
 
 .frc-editor-preview { pointer-events: none; }
+
+/* The editor's own button styles flatten the round menu button and hide its icon. */
+.block-editor-block-list__block.fr-menu .components-button.wp-block-navigation__responsive-container-open.always-shown {
+	width: 3.25rem;
+	height: 3.25rem;
+	padding: 0;
+	background: var(--fr-ink);
+	color: var(--fr-surface);
+}
 
 .fr-slide > *,
 .fr-slide .wp-block-cover__inner-container > * { margin-block: 0; }
