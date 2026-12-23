@@ -51,6 +51,8 @@ module.exports = function( grunt ) {
 				],
 			},
 			folder_v2: [ 'build/**' ],
+			// Unzipped package folder only; finished ZIPs are kept
+			staging: [ 'build/<%= pkg.name %>/**' ],
 		},
 
 		// Check text domain for WordPress i18n
@@ -134,8 +136,10 @@ module.exports = function( grunt ) {
 	// Build task
 	grunt.registerTask( 'build', [
 		'checktextdomain',
+		'clean:staging',
 		'copy:pro',
 		'compress:pro',
+		'clean:staging',
 		'finish',
 	] );
 
